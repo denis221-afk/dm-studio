@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Elementor cache and CSS troubleshooting</title>
+  <desc id="desc">Neutral illustration of an editor, generated CSS and cache layers before a public website.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#171b17"/><stop offset="1" stop-color="#2c3425"/></linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b6ed24"/><stop offset="1" stop-color="#d6ff71"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" rx="36" fill="url(#bg)"/>
+  <circle cx="1040" cy="80" r="230" fill="#b6ed24" opacity=".06"/>
+  <circle cx="120" cy="570" r="260" fill="#b6ed24" opacity=".04"/>
+  <text x="84" y="112" fill="#b6ed24" font-family="Arial,sans-serif" font-size="22" letter-spacing="5">DM STUDIO / WORDPRESS</text>
+  <text x="84" y="210" fill="#fff" font-family="Arial,sans-serif" font-size="64" font-weight="700">ELEMENTOR CACHE</text>
+  <text x="88" y="258" fill="#c7cdbd" font-family="Arial,sans-serif" font-size="25">CHECK CSS. CLEAR ONE LAYER AT A TIME.</text>
+  <g transform="translate(84 350)">
+    <rect width="210" height="112" rx="20" fill="#252d21" stroke="#71815b" stroke-width="2"/>
+    <text x="105" y="47" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700">EDITOR</text>
+    <text x="105" y="79" fill="#aeb8a0" text-anchor="middle" font-family="Arial,sans-serif" font-size="17">UPDATE</text>
+    <path d="M230 56h76m-16-12 16 12-16 12" fill="none" stroke="url(#lime)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="330" width="220" height="112" rx="20" fill="#252d21" stroke="#b6ed24" stroke-width="2"/>
+    <text x="440" y="47" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700">CSS FILES</text>
+    <text x="440" y="79" fill="#aeb8a0" text-anchor="middle" font-family="Arial,sans-serif" font-size="17">REGENERATE</text>
+    <path d="M568 56h70m-16-12 16 12-16 12" fill="none" stroke="url(#lime)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="660" width="250" height="112" rx="20" fill="#252d21" stroke="#71815b" stroke-width="2"/>
+    <text x="785" y="47" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700">CACHE</text>
+    <text x="785" y="79" fill="#aeb8a0" text-anchor="middle" font-family="Arial,sans-serif" font-size="17">BROWSER / CDN</text>
+  </g>
+  <g transform="translate(84 500)">
+    <rect width="230" height="52" rx="14" fill="#252d21" stroke="#b6ed24"/>
+    <text x="115" y="34" fill="#e8ffae" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700">PUBLIC PAGE</text>
+    <text x="254" y="34" fill="#c7cdbd" font-family="Arial,sans-serif" font-size="20">VERIFY THE SAME URL</text>
+  </g>
+</svg>

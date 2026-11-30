@@ -34,6 +34,14 @@ export function blogArticle(post,base,language) {
   let markup = blogArticleBody(post,base,language);
   if (!post.serviceSlug) return markup;
   const home = base + (language === 'ua' ? '' : language+'/');
+  if(post.cacheGuide){
+    const copy=post[language];
+    markup=markup.replace(cover(base,language),'<img src="'+base+post.image+'" alt="" width="1200" height="630">')
+      .replace(text('blogCoverCaption',language),escape(copy.coverCaption))
+      .replace(/<a class="button button--dark" href="[^"]*cases\/undefined\/[\s\S]*?<\/a>/,'');
+    const links='<section class="blog-cta"><div><p><a href="'+home+'services/'+post.serviceSlug+'/">'+escape(copy.serviceLabel)+' ↗</a></p><p><a href="'+home+'blog/elementor-image-sizing/">'+escape(copy.relatedLabel)+' ↗</a></p><p><a href="'+home+'blog/wordpress-change-brief/">'+escape(copy.briefLabel)+' ↗</a></p><h2>'+escape(copy.sourceLabel)+'</h2><p><a href="https://elementor.com/help/changes-dont-appear-online/">Elementor: changes do not appear online</a> · <a href="https://elementor.com/help/regenerate-css-data/">Elementor: Clear Files &amp; Data</a> · <a href="https://elementor.com/help/custom-css-not-working/">Elementor: Custom CSS troubleshooting</a></p></div></section>';
+    return markup.replace('<section class="blog-cta"',links+'<section class="blog-cta"');
+  }
   if (post.imageGuide) {
     const copy = post[language];
     markup = markup.replace(cover(base,language), '<img src="'+base+post.image+'" alt="" width="1200" height="630">')
@@ -52,14 +60,6 @@ export function blogArticle(post,base,language) {
       .replace(text('blogCoverCaption',language),escape(copy.coverCaption))
       .replace(/<a class="button button--dark" href="[^"]*cases\/undefined\/[\s\S]*?<\/a>/,'');
     const links = '<section class="blog-cta"><div><p><a href="'+home+'services/'+post.serviceSlug+'/">'+escape(copy.serviceLabel)+' ↗</a></p><p><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/">n8n Docs: Webhook</a> · <a href="https://docs.n8n.io/flow-logic/error-handling/">n8n Docs: Error handling</a></p></div></section>';
-    return markup.replace('<section class="blog-cta"',links+'<section class="blog-cta"');
-  }
-  if(post.authGuide){
-    const copy=post[language];
-    markup=markup.replace(cover(base,language),'<img src="'+base+post.image+'" alt="" width="1200" height="630">')
-      .replace(text('blogCoverCaption',language),escape(copy.coverCaption))
-      .replace(/<a class="button button--dark" href="[^"]*cases\/undefined\/[\s\S]*?<\/a>/,'');
-    const links='<section class="blog-cta"><div><p><a href="'+home+'services/'+post.serviceSlug+'/">'+escape(copy.serviceLabel)+' ↗</a></p><p><a href="'+home+'blog/n8n-api-rate-limit-429/">'+escape(copy.relatedLabel)+' ↗</a></p><p><a href="'+home+'blog/n8n-api-pagination/">'+escape(copy.paginationLabel)+' ↗</a></p><h2>'+escape(copy.sourceLabel)+'</h2><p><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/">n8n Docs: HTTP Request</a> · <a href="https://docs.n8n.io/integrations/builtin/credentials/httprequest/">n8n Docs: HTTP Request credentials</a> · <a href="https://www.rfc-editor.org/rfc/rfc9110.html">IETF: RFC 9110</a></p></div></section>';
     return markup.replace('<section class="blog-cta"',links+'<section class="blog-cta"');
   }
   if(post.rateLimitGuide){
