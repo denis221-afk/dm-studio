@@ -1,3 +1,18 @@
+## 30.11.2026 — блог: Elementor зміни не видно на сайті
+
+Початкові етапи 1–14 завершені 28.10.2026; цього запуску їх не повторювали. Перед роботою перевірено актуальний main 737dae75a9973d2d30bd7e1f5cd73b6674e35ae3, docs/SEO_PROGRESS_2026-10.md, docs/BLOG_EDITORIAL_LOG.md, src/data/blog.js, активні статті й карти запитів. Перевірено доступність головної, /blog/ та sitemap.xml до змін: container curl повернув DNS resolution failure; web gateway не відкрив Railway-домен. Це обмеження середовища, а не доказ downtime.
+
+Обрано вузький намір: «Elementor changes not showing live after Update». Існуючі матеріали про зображення Elementor і бриф правок WordPress не покривають послідовну діагностику застарілого HTML/CSS і шарів кешу, тому створено окремий URL. Пошукове дослідження: Freelancehunt task про стилі, що зникають на Elementor-сторінках (38 пропозицій на сторінці), окремий task про технічні фікси WordPress/Elementor, Reddit-повідомлення 10.10.2026 та два англомовні інформаційні конкуренти (Daffa Pramuditya, Levi Thum). Технічні кроки звірено з офіційними Elementor docs: changes-dont-appear-online, Clear Files & Data, Custom CSS troubleshooting. Пошукову частотність, позиції й результати конкурентів не вигадували.
+
+Підготовлено повні UA/EN/PL тексти (815/954/833 слів), локалізовані title/description/H1, реальну дату 30.11.2026, BlogPosting, canonical/hreflang, нейтральну SVG-обкладинку, внутрішні посилання на /services/wordpress-elementor/, /blog/elementor-image-sizing/ і /blog/wordpress-change-brief/. Список блогу та sitemap формуються наявним механізмом. SEO-посадкова не дублюється; наявні кейси не змінювалися. Форма, consent, motion і GA-код не змінювалися.
+
+Під час SERP-перевірки первинний кандидат n8n 401/403 відхилено через пряме перекриття з уже наявними гайдами TaskToAgent/Debugalo. Проміжний commit 5502d0d7bc586d0c125ed04face4cc9b6e8aafb4 superseded; його статтю й обкладинку видалено з фінального дерева. Остаточний main містить лише Elementor guide.
+
+Перевірки GitHub Actions run #46367478719 — success: npm ci, npm run check, npm run build, node scripts/check-seo.mjs (75 сторінок; unique titles, metadata, reciprocal hreflang, sitemap, images, JSON-LD, redirects, 404), node --test server/*.test.mjs (11/11). npm ci показав одну high-severity dependency audit warning; залежності не змінювалися. Гілковий реалізаційний commit 75df06b8b90f3d9443154f4ea11614987a740f79 fast-forward оновив main з expected_sha 5502d0d7bc586d0c125ed04face4cc9b6e8aafb4; force push не використовувався. Railway commit status supportive-consideration - dm-studio: success для фінального SHA.
+
+Після деплою live read-back повторно заблокований DNS: curl не зміг розв'язати домен для головної, UA/EN/PL статей і sitemap.xml; web gateway повернув internal error для статей та sitemap. Тому Railway deployment status успішний, але незалежний HTTP/HTML read-back і live sitemap response не підтверджені. Це не доказ downtime; індексацію не заявляти. GA4/GSC не запитувалися, бо для цієї редакційної публікації вони необов'язкові. Жодних форм, API side effects, Telegram/email-повідомлень або synthetic GA events не надсилали.
+
+
 # SEO-прогрес DM Studio — жовтень 2026
 
 ## 26.11.2026 — блог: пагінація API у n8n

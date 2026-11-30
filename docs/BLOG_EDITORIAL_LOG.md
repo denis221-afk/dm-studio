@@ -1,3 +1,30 @@
+## 30.11.2026 — Elementor: зміни не видно на сайті після Update
+
+Намір: власник WordPress/Elementor уже натиснув Update, але публічний URL показує старий текст або стилі. Стаття дає безпечну послідовність діагностики: правильна сторінка й статус публікації → відмінність між застарілим HTML та CSS → Elementor Clear Files & Data → кеш браузера/плагіна/сервера/CDN → Custom CSS, права файлів і конфлікти на staging. Slug: elementor-changes-not-showing. Дата: 30.11.2026. URL у збірці: https://dm-studio-production.up.railway.app/blog/elementor-changes-not-showing/; EN: https://dm-studio-production.up.railway.app/en/blog/elementor-changes-not-showing/; PL: https://dm-studio-production.up.railway.app/pl/blog/elementor-changes-not-showing/. Обсяг: 815/954/833 слів UA/EN/PL. Локалізовані title, description, category, date, reading time; нейтральна SVG-обкладинка. CTA: /services/wordpress-elementor/; пов'язані матеріали: /blog/elementor-image-sizing/ та /blog/wordpress-change-brief/.
+
+Тему перевірено вебпошуком 30.11.2026. Якісний сигнал практичного попиту:
+- Freelancehunt, «Bug on the website using Elementor (Wordpress)»: описано, що стилі зникають на окремих сторінках, а повторне збереження тимчасово допомагає; сторінка показувала 38 пропозицій. Це один публічний проєкт, не пошуковий обсяг і не оцінка всього ринку: https://freelancehunt.com/en/project/bug-the-website-using-elementor/1629942.html
+- Freelancehunt, «Технічні фікси на сайті (WordPress + Elementor)»: запит на діагностику технічних проблем WordPress/Elementor і багатомовного контенту: https://freelancehunt.com/ua/project/tehnichni-fiksi-na-sayti-wordpress/1654018.html
+- Reddit, 10.10.2026: користувач описує зміни Elementor, які не відображаються в приватному вікні навіть після очищення кешу та регенерації CSS: https://www.reddit.com/r/Wordpress/comments/1x2b0u2/looking_for_help_with_a_wordpresselementortheme/
+
+Конкурентне поле перевірено 30.11.2026:
+- Daffa Pramuditya, 18.06.2026, матеріал про Elementor changes not showing even after clearing cache: https://www.pramuditya.com/en/blog/elementor-changes-not-showing-cache
+- Levi Thum, матеріал про виправлення Elementor changes not showing, знайдений у свіжих результатах пошуку: https://levithum.com/fix-elementor-changes-not-showing/
+Ці матеріали вже охоплюють загальну тему кешу. Щоб не копіювати їх, стаття DM Studio зосереджена на послідовному розрізненні HTML/CSS, перевірці правильної мовної/production-сторінки, очищенні одного шару за раз, безпечній перевірці прав файлів і тестуванні конфліктів на staging. Не використовуються чужі твердження про частку випадків чи гарантоване виправлення. Пошукові обсяги, позиції та конверсії не оцінювалися й не вигадувалися.
+
+Технічні твердження звірено з первинною документацією Elementor:
+- https://elementor.com/help/changes-dont-appear-online/ — останнє оновлення 18.05.2026; правильна сторінка/публікація, Files & Data, cache/optimization, конфлікти, CSS Print Method та Element Caching.
+- https://elementor.com/help/regenerate-css-data/ — Clear Files & Data; рекомендація мати backup перед очищенням.
+- https://elementor.com/help/custom-css-not-working/ — синтаксис CSS, selector prefix, перегенерація CSS, кеш та theme overrides.
+- https://elementor.com/help/caching-prevents-live-site-from-showing-changes-in-editor/ — послідовність очищення Elementor, server/plugin/browser cache.
+
+Стаття є редакційним посібником, а не описом виконаного клієнтського ремонту. Жоден кейс або результат клієнта не приписується DM Studio. Умовні кроки не видаються за діагностику конкретного сайту. Форму, consent, motion, аналітику та наявні кейси не змінювали. Жодних тестових форм, зовнішніх повідомлень або тестових дій у сторонніх акаунтах не виконували.
+
+У ході SERP-перевірки попередній кандидат про 401/403 у n8n HTTP Request було відхилено через пряме тематичне перекриття з актуальними гайдами TaskToAgent і Debugalo. Проміжний commit 5502d0d7bc586d0c125ed04face4cc9b6e8aafb4 було superseded; його статтю та обкладинку видалено з фінального дерева. Остаточний контент у main — лише Elementor cache guide.
+
+Реалізаційний commit: 75df06b8b90f3d9443154f4ea11614987a740f79 (https://github.com/denis221-afk/dm-studio/commit/75df06b8b90f3d9443154f4ea11614987a740f79). Гілковий GitHub Actions run #46367478719 — success: npm ci, npm run check, npm run build, node scripts/check-seo.mjs (75 сторінок, унікальні titles, metadata, reciprocal hreflang, sitemap, images, JSON-LD, redirects і 404), node --test server/*.test.mjs (11/11). npm ci знову показав одну high-severity dependency audit warning; залежності не змінювалися. Main fast-forward оновлено з expected_sha 5502d0d7bc586d0c125ed04face4cc9b6e8aafb4 до 75df06b8b90f3d9443154f4ea11614987a740f79, без force; compare — 1 ahead, 0 behind. Railway commit status supportive-consideration - dm-studio: success для фінального SHA, перевірено 30.11.2026.
+
+До змін і після деплою незалежний HTTP read-back не пройшов: curl повернув Could not resolve host для головної, UA/EN/PL статей та sitemap.xml; web gateway також не відкрив ці URL. Це DNS/egress-обмеження цього середовища, не доказ downtime. Build і SEO check підтвердили генерацію маршрутів та sitemap, але HTTP 200, live HTML, H1 і live sitemap response незалежно не підтверджені; індексація не заявляється.
 # Редакційний журнал
 
 ## 26.11.2026 — n8n: API повертає лише першу сторінку
