@@ -112,3 +112,11 @@
 Тема: «Доопрацювання WordPress-сайту: як підготувати список правок і оцінити обсяг». Інформаційний намір: підготувати завдання виконавцю. Наявний блог містить NFC Food AI; тема не дублюється. Чернетка: docs/WORDPRESS_ARTICLE_DRAFT.md. Джерела та метадані наведено в чернетці; технічні джерела перевірено вебпошуком 24.10.2026. Частотність і метрики не отримувалися.
 
 Статус: підготовлено український текст; публікація й EN/PL переклади — етап 11. Живого URL поки немає. Коміт — у git history цього запису. Перевірки репозиторію записуються в SEO_PROGRESS_2026-10.md. Не додавати чернетку в sitemap до публікації.
+
+## 03.12.2026 — Elementor: коли потрібен додатковий breakpoint
+
+Намір: власник Elementor хоче зрозуміти, чи варто додавати окрему ширину адаптивного переходу, коли макет ламається між desktop/tablet/mobile. Стаття пояснює діагностику проблемної ширини, успадковані responsive-значення, критерії додаткової точки та перевірку діапазонів. Slug: elementor-custom-breakpoints. Дата: 03.12.2026. Плановані URL: https://dm-studio-production.up.railway.app/blog/elementor-custom-breakpoints/ та /en/, /pl/. Повні локалізовані UA/EN/PL тексти, нейтральна SVG-схема; CTA веде на /services/wordpress-elementor/, пов'язаний матеріал — /blog/wordpress-change-brief/#mobile-horizontal-scroll.
+
+Тему перевірено вебпошуком 03.12.2026. Основне технічне джерело — Elementor «Responsive editing for mobile and tablets» (оновлено 19.11.2026): https://elementor.com/help/mobile-editing/ . Додатково: Elementor «Responsive design with containers»: https://elementor.com/help/responsive-design-using-containers/ та «Inherited responsive values»: https://elementor.com/help/inherited-responsive-values/ . Пошукова видача показує інформаційні питання про поведінку layout на проміжних ширинах, але не дає підтвердженої частотності чи геоприв'язаних позицій. Не стверджувати обсяг попиту.
+
+Не дублює статті про горизонтальне прокручування, мобільне меню, зображення або кеш Elementor: фокус тут — рішення про додатковий breakpoint та успадкування параметрів. Не заявляє виконаного клієнтського проєкту чи результатів DM Studio. Перевірки коду/CI та статус Railway фіксуються після публікації; живий HTML не вважати перевіреним без read-back.
