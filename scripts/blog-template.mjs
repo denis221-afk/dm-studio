@@ -78,6 +78,14 @@ export function blogArticle(post,base,language) {
     const links='<section class="blog-cta"><div><p><a href="'+home+'services/'+post.serviceSlug+'/">'+escape(copy.serviceLabel)+' ↗</a></p><p><a href="'+home+'blog/n8n-api-rate-limit-429/">'+escape(copy.relatedLabel)+' ↗</a></p><h2>'+escape(copy.sourceLabel)+'</h2><p><a href="https://docs.n8n.io/build/code-in-n8n/cookbook/http-request-node/pagination/">n8n Docs: Pagination</a> · <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/">n8n Docs: HTTP Request</a></p></div></section>';
     return markup.replace('<section class="blog-cta"',links+'<section class="blog-cta"');
   }
+  if(post.breakpointGuide){
+    const copy=post[language];
+    markup=markup.replace(cover(base,language),'<img src="'+base+post.image+'" alt="" width="1200" height="630">')
+      .replace(text('blogCoverCaption',language),escape(copy.coverCaption))
+      .replace(/<a class="button button--dark" href="[^"]*cases\/undefined\/[\s\S]*?<\/a>/,'');
+    const links='<section class="blog-cta"><div><p><a href="'+home+'services/'+post.serviceSlug+'/">'+escape(copy.serviceLabel)+' ↗</a></p><p><a href="'+home+'blog/wordpress-change-brief/#mobile-horizontal-scroll">'+escape(copy.relatedLabel)+' ↗</a></p><h2>'+escape(copy.sourceLabel)+'</h2><p><a href="https://elementor.com/help/mobile-editing/">Elementor: responsive editing</a> · <a href="https://elementor.com/help/responsive-design-using-containers/">Elementor: responsive containers</a> · <a href="https://elementor.com/help/inherited-responsive-values/">Elementor: inherited responsive values</a></p></div></section>';
+    return markup.replace('<section class="blog-cta"',links+'<section class="blog-cta"');
+  }
   if(post.editorial){
     const labels={ua:['Ілюстрація передачі даних із форми','Автоматизація заявок та інтеграції','Telegram-боти з меню та питаннями','Офіційна документація Telegram'],en:['Illustration of form data delivery','Enquiry automation and integrations','Telegram bots with menus and questions','Official Telegram documentation'],pl:['Ilustracja przekazywania danych formularza','Automatyzacja zgłoszeń i integracje','Boty Telegram z menu i pytaniami','Oficjalna dokumentacja Telegrama']}[language];
     markup=markup.replace(cover(base,language),'<img src="'+base+post.image+'" alt="" width="1200" height="630">').replace(text('blogCoverCaption',language),escape(labels[0]));
