@@ -1,3 +1,4 @@
+import { n8nCredentialsGuide } from './n8n-credentials-guide.js';
 import { n8nWebhookArticle } from './n8n-webhook-article.js';
 import { wordpressArticle } from './wordpress-article.js';
 import { telegramArticle } from './telegram-article.js';
@@ -6,7 +7,7 @@ import { elementorCacheGuide } from './elementor-cache-guide.js';
 import { n8nPaginationArticle } from './n8n-pagination-article.js';
 import { n8nRateLimitArticle } from './n8n-rate-limit-article.js';
 import { elementorBreakpointGuide } from './elementor-breakpoint-guide.js';
-export const blogPosts = [elementorBreakpointGuide,elementorCacheGuide,n8nPaginationArticle,n8nRateLimitArticle,wordpressImageGuide,n8nWebhookArticle,telegramArticle,wordpressArticle,
+export const blogPosts = [n8nCredentialsGuide,elementorBreakpointGuide,elementorCacheGuide,n8nPaginationArticle,n8nRateLimitArticle,wordpressImageGuide,n8nWebhookArticle,telegramArticle,wordpressArticle,
   {
     "slug": "nfc-food-ai",
     "date": "2026-10-09",

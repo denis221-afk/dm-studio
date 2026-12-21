@@ -1,3 +1,11 @@
+## 2026-12-21 — блог: безпечне зберігання API-ключів у n8n
+
+Початкові етапи 1–14 завершені 28.10.2026; цього запуску їх не повторювали. Перечитано актуальний main 499ebe4dfd862044ee8cc24b3dd43ab3fce28eb2, docs/SEO_PROGRESS_2026-10.md, docs/BLOG_EDITORIAL_LOG.md, src/data/blog.js, активні статті та карти WordPress і Telegram/автоматизації. Останній матеріал у журналі — Elementor breakpoints від 03.12.2026. Обрано новий інформаційний намір: де зберігати API-ключі у n8n, як прив'язувати Credentials до вузлів, розділяти доступи й захищати encryption key у self-hosted. Він не дублює попередні матеріали про 429, пагінацію, webhook 404, відсутній рядок після 2xx або форму → Telegram.
+
+Дослідження вебпошуком 21.12.2026: офіційні n8n docs про Credentials, encryption key, security checklist і external secret stores. Українські результати про керування доступом не трактувалися як доказ попиту на n8n Credentials. Не заявляли частотність, позиції, обсяги чи клієнтські результати. Підготовлено повні UA/EN/PL версії, локалізовані метадані, нейтральну SVG-обкладинку, CTA на /services/business-automation/ і внутрішнє посилання на статтю HTTP 429. BlogPosting, canonical/hreflang, sitemap і картки генеруються чинним механізмом; домен не змінюється.
+
+Передзмінна перевірка Railway main і /blog/ заблокована web gateway (Internal Error); це не доказ downtime. GA4/GSC не запитувалися, бо для цієї редакційної статті вони необов'язкові. Жодних зовнішніх API, workflow, форм, Telegram/email-повідомлень або synthetic GA events не запускали. Build/check/SEO/server tests мають пройти в GitHub Actions до оновлення main; Railway status і live read-back перевірити після deploy. Commit SHA буде записано після створення.
+
 ## 30.11.2026 — блог: Elementor зміни не видно на сайті
 
 Початкові етапи 1–14 завершені 28.10.2026; цього запуску їх не повторювали. Перед роботою перевірено актуальний main 737dae75a9973d2d30bd7e1f5cd73b6674e35ae3, docs/SEO_PROGRESS_2026-10.md, docs/BLOG_EDITORIAL_LOG.md, src/data/blog.js, активні статті й карти запитів. Перевірено доступність головної, /blog/ та sitemap.xml до змін: container curl повернув DNS resolution failure; web gateway не відкрив Railway-домен. Це обмеження середовища, а не доказ downtime.

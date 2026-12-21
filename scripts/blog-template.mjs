@@ -62,6 +62,15 @@ export function blogArticle(post,base,language) {
     const links = '<section class="blog-cta"><div><p><a href="'+home+'services/'+post.serviceSlug+'/">'+escape(copy.serviceLabel)+' ↗</a></p><p><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/">n8n Docs: Webhook</a> · <a href="https://docs.n8n.io/flow-logic/error-handling/">n8n Docs: Error handling</a></p></div></section>';
     return markup.replace('<section class="blog-cta"',links+'<section class="blog-cta"');
   }
+  if(post.credentialsGuide){
+    const copy=post[language];
+    markup=markup.replace(cover(base,language),'<img src="'+base+post.image+'" alt="" width="1200" height="630">')
+      .replace(text('blogCoverCaption',language),escape(copy.coverCaption))
+      .replace(/<a class="button button--dark" href="[^"]*cases\/undefined\/[\s\S]*?<\/a>/,'');
+    const labels={ua:['Створення Credentials','Ключ шифрування self-hosted','Чекліст безпеки self-hosted','Зовнішні сховища секретів'],en:['Create and edit credentials','Custom encryption key','Self-hosted security checklist','External secret stores'],pl:['Tworzenie credentials','Klucz szyfrujący self-hosted','Lista bezpieczeństwa self-hosted','Zewnętrzne sejfy sekretów']}[language];
+    const links='<section class="blog-cta"><div><p><a href="'+home+'services/'+post.serviceSlug+'/">'+escape(copy.serviceLabel)+' ↗</a></p><p><a href="'+home+'blog/n8n-api-rate-limit-429/">'+escape(copy.relatedLabel)+' ↗</a></p><h2>'+escape(copy.sourceLabel)+'</h2><p><a href="https://docs.n8n.io/build/understand-workflows/create-and-edit-credentials/">'+labels[0]+'</a> · <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/set-a-custom-encryption-key/">'+labels[1]+'</a> · <a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/security-checklist/">'+labels[2]+'</a> · <a href="https://docs.n8n.io/administer/manage-credentials/use-external-secret-stores/">'+labels[3]+'</a></p></div></section>';
+    return markup.replace('<section class="blog-cta"',links+'<section class="blog-cta"');
+  }
   if(post.rateLimitGuide){
     const copy=post[language];
     markup=markup.replace(cover(base,language),'<img src="'+base+post.image+'" alt="" width="1200" height="630">')
