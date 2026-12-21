@@ -4,7 +4,7 @@
 
 Дослідження вебпошуком 21.12.2026: офіційні n8n docs про Credentials, encryption key, security checklist і external secret stores. Українські результати про керування доступом не трактувалися як доказ попиту на n8n Credentials. Не заявляли частотність, позиції, обсяги чи клієнтські результати. Підготовлено повні UA/EN/PL версії, локалізовані метадані, нейтральну SVG-обкладинку, CTA на /services/business-automation/ і внутрішнє посилання на статтю HTTP 429. BlogPosting, canonical/hreflang, sitemap і картки генеруються чинним механізмом; домен не змінюється.
 
-Передзмінна перевірка Railway main і /blog/ заблокована web gateway (Internal Error); це не доказ downtime. GA4/GSC не запитувалися, бо для цієї редакційної статті вони необов'язкові. Жодних зовнішніх API, workflow, форм, Telegram/email-повідомлень або synthetic GA events не запускали. Build/check/SEO/server tests мають пройти в GitHub Actions до оновлення main; Railway status і live read-back перевірити після deploy. Commit SHA буде записано після створення.
+Передзмінна перевірка Railway main і /blog/ заблокована web gateway (Internal Error); це не доказ downtime. GA4/GSC не запитувалися, бо для цієї редакційної статті вони необов'язкові. Жодних зовнішніх API, workflow, форм, Telegram/email-повідомлень або synthetic GA events не запускали. Перший CI запуск виявив, що npm run check виконується до build і потребує оновленого generated src/data/blog-client.js; додано локалізовані метадані та ключі UI. Повторний CI має підтвердити build/check/SEO/server tests до оновлення main; Railway status і live read-back перевірити після deploy. Commit SHA буде записано після створення.
 
 ## 30.11.2026 — блог: Elementor зміни не видно на сайті
 
